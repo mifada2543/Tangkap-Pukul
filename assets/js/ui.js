@@ -1,6 +1,9 @@
 // ui.js — satu-satunya modul yang menyentuh DOM untuk urusan tampilan.
 // Semua elemen di-cache sekali di init(); grid 9 lubang dibuat di sini, bukan di HTML.
 
+import { SKINS, CHALLENGES } from './config.js';
+import { challengeProgressText } from './skins.js';
+
 const SCREEN_IDS = {
   start: 'screen-start',
   play: 'screen-play',
@@ -10,6 +13,7 @@ const SCREEN_IDS = {
 const HOLE_COUNT = 9;
 const POPUP_LIFETIME_MS = 800;
 const MOLE_TYPES = ['biasa', 'emas', 'bom'];
+const PREVIEW_LABELS = { biasa: 'Biasa', emas: 'Emas', bom: 'Bom' };
 const POPUP_KINDS = ['score', 'gold', 'bomb', 'miss'];
 
 // Cache elemen (diisi oleh init).
@@ -18,6 +22,8 @@ const els = {};
 let holes = [];
 // Popup aktif: { el, timerId }.
 let popups = [];
+// Referensi mini preview tiap kartu skin: { key, card, previews }.
+let skinPreviews = [];
 // Durasi terpilih (ms) dipakai renderHud saat game belum mengirim durationMs.
 let selectedDurationMs = 30_000;
 
@@ -41,11 +47,13 @@ function formatMultiplier(value) {
   return Number.isInteger(n) ? String(n) : n.toFixed(1);
 }
 
-function markupMole() {
+export function markupMole(type = 'biasa') {
   // Struktur tikus murni span — tidak ada aset gambar eksternal.
+  // Tipe bisa diubah untuk mini preview skin tanpa mengubah struktur ease CSS.
+  const moleType = MOLE_TYPES.includes(type) ? type : 'biasa';
   return `
     <span class="hole__pit"></span>
-    <span class="mole" data-type="biasa">
+    <span class="mole" data-type="${moleType}">
       <span class="mole__ear mole__ear--left"></span>
       <span class="mole__ear mole__ear--right"></span>
       <span class="mole__face">
@@ -55,6 +63,7 @@ function markupMole() {
       </span>
       <span class="mole__star" aria-hidden="true">★</span>
       <span class="mole__fuse" aria-hidden="true">!</span>
+      <span class="mole__badge" aria-hidden="true"></span>
     </span>
   `;
 }
@@ -100,6 +109,14 @@ function init() {
 
   els.difficultyButtons = Array.from(document.querySelectorAll('[data-difficulty]'));
   els.durationButtons = Array.from(document.querySelectorAll('[data-duration]'));
+
+  // Skin & info tambahan hasil akhir (grid dibangun oleh renderSkins).
+  els.skinGrid = byId('skin-grid');
+  els.skinUnlockNote = byId('skin-unlock-note');
+  els.goDifficulty = byId('go-difficulty');
+  els.goDuration = byId('go-duration');
+  els.goUnlocks = byId('go-unlocks');
+  els.goUnlockNames = byId('go-unlock-names');
 
   clearPopups();
   holes = [];
@@ -225,11 +242,111 @@ function clearPopups() {
   popups = [];
 }
 
+function makeEl(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  return node;
+}
+
+function makeStatusIcon(src) {
+  const img = document.createElement('img');
+  img.src = src;
+  img.alt = '';
+  img.width = 14;
+  img.height = 14;
+  return img;
+}
+
+function buildPreview(type) {
+  const preview = makeEl('span', 'preview');
+  preview.innerHTML = markupMole(type);
+  preview.appendChild(makeEl('span', 'preview__label', PREVIEW_LABELS[type]));
+  return { el: preview, mole: preview.querySelector('.mole') };
+}
+
+// Bangun ulang 6 kartu skin. Kartu terkunci tetap bisa diklik (tanpa atribut disabled)
+// supaya preview dan syarat tantangannya terlihat; soal whack bukan urusan UI ini.
+function renderSkins(data) {
+  // Grid skin sekarang ada di costumes.html. Di halaman lain ini menjadi no-op.
+  const grid = byId('skin-grid');
+  if (!grid) return;
+
+  const state = data || {};
+  const unlocked = Array.isArray(state.unlocked) ? state.unlocked : [];
+  const progress = state.progress && typeof state.progress === 'object' ? state.progress : {};
+  const skins = Array.isArray(SKINS) ? SKINS : [];
+  const fragment = document.createDocumentFragment();
+  const refs = [];
+
+  skins.forEach((skin) => {
+    if (!skin || !skin.key) return;
+    const isUnlocked = unlocked.includes(skin.key);
+    const isSelected = skin.key === state.selected;
+
+    const card = makeEl('button', 'skin-card');
+    card.type = 'button';
+    card.dataset.skinOption = skin.key;
+    card.dataset.skin = skin.key;
+    card.setAttribute('aria-pressed', String(isSelected));
+    card.setAttribute('aria-label', `${skin.label}${isUnlocked ? '' : ' (terkunci)'}`);
+    if (isSelected) card.classList.add('is-selected');
+    if (!isUnlocked) card.classList.add('is-locked');
+
+    const previewsWrap = makeEl('span', 'skin-card__previews');
+    const previews = MOLE_TYPES.map((type) => {
+      const preview = buildPreview(type);
+      previewsWrap.appendChild(preview.el);
+      return preview;
+    });
+    card.appendChild(previewsWrap);
+    card.appendChild(makeEl('span', 'skin-card__name', skin.label));
+
+    const status = makeEl('span', 'skin-card__status');
+    status.appendChild(makeStatusIcon(isUnlocked
+      ? 'assets/img/icons/ic-check.svg'
+      : 'assets/img/icons/ic-lock.svg'));
+    const statusText = makeEl('span');
+    if (isUnlocked) {
+      statusText.textContent = 'Terbuka';
+    } else {
+      const challenge = CHALLENGES[skin.challengeId] || {};
+      const progressText = skin.challengeId
+        ? (challengeProgressText(skin.challengeId, progress) || '')
+        : '';
+      statusText.textContent = `${challenge.label || ''}${progressText ? ` • ${progressText}` : ''}`;
+    }
+    status.appendChild(statusText);
+    card.appendChild(status);
+
+    fragment.appendChild(card);
+    refs.push({ key: skin.key, card, previews });
+  });
+
+  grid.replaceChildren(fragment);
+  skinPreviews = refs;
+  els.skinButtons = Array.from(grid.querySelectorAll('[data-skin-option]'));
+
+  const lockedCount = skins.filter((skin) => skin && !unlocked.includes(skin.key)).length;
+  setText(els.skinUnlockNote, lockedCount > 0
+    ? `Selesaikan tantangan untuk membuka ${lockedCount} skin lainnya.`
+    : 'Semua skin sudah terbuka.');
+}
+
+// Ganti skin aktif pada #app; aman bila elemen tidak ada (mis. halaman lain).
+function setSkin(key) {
+  const skinKey = key || (Array.isArray(SKINS) && SKINS[0] && SKINS[0].key) || 'klasik';
+  const app = byId('app');
+  if (app) app.dataset.skin = skinKey;
+}
+
 function showGameOver(result) {
   const data = result || {};
   setText(els.goScore, String(Math.round(toNumber(data.score))));
   setText(els.goBest, String(Math.round(toNumber(data.best))));
   setText(els.goBadge, data.isNewBest ? 'REKOR BARU!' : '');
+  setText(els.goDifficulty, data.difficultyLabel || 'Standar');
+  setText(els.goDuration, `${toNumber(data.durationSeconds, 30)} detik`);
   setText(els.goHits, String(Math.round(toNumber(data.hits))));
   setText(els.goMisses, String(Math.round(toNumber(data.misses))));
   setText(els.goBombs, String(Math.round(toNumber(
@@ -241,6 +358,15 @@ function showGameOver(result) {
   const raw = toNumber(data.accuracy);
   const percent = raw >= 0 && raw <= 1 ? raw * 100 : raw;
   setText(els.goAccuracy, `${Math.round(percent)}%`);
+
+  // Skin baru yang terbuka pada ronde ini.
+  const unlocked = Array.isArray(data.newlyUnlocked) ? data.newlyUnlocked : [];
+  const labels = unlocked
+    .map((key) => (SKINS.find((skin) => skin.key === key) || {}).label)
+    .filter(Boolean)
+    .join(', ');
+  if (els.goUnlocks) els.goUnlocks.classList.toggle('is-hidden', labels === '');
+  setText(els.goUnlockNames, labels);
 }
 
 function setSelection(selection) {
@@ -291,9 +417,14 @@ export const ui = {
   get board() {
     return els.board || byId('board');
   },
+  get skinPreviews() {
+    return skinPreviews;
+  },
   init,
   showScreen,
   renderHud,
+  renderSkins,
+  setSkin,
   setHole,
   clearHole,
   showPopup,

@@ -13,6 +13,19 @@
   --kertas: #fffaf0;
   --garis: 3px solid var(--cokelat);
   --radius: 22px;
+
+  /* Default skin "klasik"; ditimpa oleh [data-skin="..."] di #app / kartu skin. */
+  --mole-line: #4a2a12;
+  --fur-1: #b07a47;
+  --fur-2: #86532c;
+  --ear: #7a4a27;
+  --ear-inner: #c98a5e;
+  --face: #dda975;
+  --face-2: #c2874e;
+  --nose: #e4576b;
+  --acc-biasa: none;
+  --acc-emas: url('../img/accessories/star.svg');
+  --acc-bom: url('../img/accessories/fuse.svg');
 }
 
 * { box-sizing: border-box; }
@@ -330,9 +343,9 @@ button:focus-visible { outline: 3px solid #ff3d81; outline-offset: 3px; }
   display: block;
   width: 68%;
   height: 82%;
-  border: 3px solid #4a2a12;
+  border: 3px solid var(--mole-line);
   border-radius: 48% 48% 42% 42% / 42% 42% 58% 58%;
-  background: radial-gradient(circle at 36% 26%, #b07a47 0%, #86532c 62%, #603816 100%);
+  background: radial-gradient(circle at 36% 26%, var(--fur-1) 0%, var(--fur-2) 62%, var(--fur-2) 100%);
   box-shadow: inset 0 -7px 0 rgba(0,0,0,.13), 0 4px 0 rgba(0,0,0,.2);
   /* Semua tikus start di bawah lubang; .hole.is-up menaikkannya. */
   transform: translate(-50%, 118%);
@@ -367,8 +380,8 @@ button:focus-visible { outline: 3px solid #ff3d81; outline-offset: 3px; }
   width: 28%;
   height: 28%;
   border-radius: 50%;
-  border: 3px solid #4a2a12;
-  background: #7a4a27;
+  border: 3px solid var(--mole-line);
+  background: var(--ear);
   z-index: 0;
 }
 .mole__ear--left { left: -8%; }
@@ -378,7 +391,7 @@ button:focus-visible { outline: 3px solid #ff3d81; outline-offset: 3px; }
   position: absolute;
   inset: 22%;
   border-radius: 50%;
-  background: #c98a5e;
+  background: var(--ear-inner);
 }
 
 .mole__face {
@@ -389,7 +402,7 @@ button:focus-visible { outline: 3px solid #ff3d81; outline-offset: 3px; }
   bottom: 4%;
   border-radius: 48% 48% 44% 44%;
   border: 2px solid rgba(74,42,18,.35);
-  background: radial-gradient(circle at 50% 30%, #dda975 0%, #c2874e 75%);
+  background: radial-gradient(circle at 50% 30%, var(--face) 0%, var(--face-2) 75%);
   z-index: 1;
 }
 
@@ -436,7 +449,7 @@ button:focus-visible { outline: 3px solid #ff3d81; outline-offset: 3px; }
   transform: translateX(-50%);
   border-radius: 50%;
   border: 2px solid #9c3345;
-  background: #e4576b;
+  background: var(--nose);
 }
 
 /* Bintang hanya untuk emas, sumbu berkedip hanya untuk bom. */
@@ -507,6 +520,210 @@ button:focus-visible { outline: 3px solid #ff3d81; outline-offset: 3px; }
 .mole[data-type="bom"] .mole__nose { background: #2b1608; border-color: #000; }
 .hole.is-hit .mole[data-type="bom"] { filter: brightness(1.4) saturate(1.8); }
 
+/* ---------- Skin ----------
+   Variabel diwariskan dari #app ke tikus di papan, dan dari tiap .skin-card
+   ke tiga mini preview di dalamnya. Warna emas/bom sengaja tidak disentuh. */
+[data-skin="klasik"] {
+  --mole-line: #4a2a12;
+  --fur-1: #b07a47;
+  --fur-2: #86532c;
+  --ear: #7a4a27;
+  --ear-inner: #c98a5e;
+  --face: #dda975;
+  --face-2: #c2874e;
+  --nose: #e4576b;
+  --acc-biasa: none;
+  --acc-emas: url('../img/accessories/star.svg');
+  --acc-bom: url('../img/accessories/fuse.svg');
+}
+
+[data-skin="panda"] {
+  --mole-line: #1c1c1c;
+  --fur-1: #ffffff;
+  --fur-2: #d7d7d7;
+  --ear: #1c1c1c;
+  --ear-inner: #ffffff;
+  --face: #ffffff;
+  --face-2: #e6e6e6;
+  --nose: #1c1c1c;
+  --acc-biasa: none;
+  --acc-emas: url('../img/accessories/gem.svg');
+  --acc-bom: url('../img/accessories/skull.svg');
+}
+
+[data-skin="ninja"] {
+  --mole-line: #141418;
+  --fur-1: #45454f;
+  --fur-2: #1e1e26;
+  --ear: #24242b;
+  --ear-inner: #55555f;
+  --face: #4b4b57;
+  --face-2: #2f2f39;
+  --nose: #b44a55;
+  --acc-biasa: url('../img/accessories/headband.svg');
+  --acc-emas: url('../img/accessories/star.svg');
+  --acc-bom: url('../img/accessories/knife.svg');
+}
+
+[data-skin="robot"] {
+  --mole-line: #6b7883;
+  --fur-1: #e6edf2;
+  --fur-2: #9aa9b5;
+  --ear: #b9c6cf;
+  --ear-inner: #dfe8ee;
+  --face: #f2f7fa;
+  --face-2: #cbd7df;
+  --nose: #4b5563;
+  --acc-biasa: url('../img/accessories/antenna.svg');
+  --acc-emas: url('../img/accessories/gem.svg');
+  --acc-bom: url('../img/accessories/flame.svg');
+}
+
+[data-skin="jas"] {
+  --mole-line: #3a2110;
+  --fur-1: #8a5a34;
+  --fur-2: #4a2c14;
+  --ear: #4a2c14;
+  --ear-inner: #a87043;
+  --face: #c08a5a;
+  --face-2: #8a5a34;
+  --nose: #d4576b;
+  --acc-biasa: url('../img/accessories/tie.svg');
+  --acc-emas: url('../img/accessories/crown.svg');
+  --acc-bom: url('../img/accessories/knife.svg');
+}
+
+[data-skin="petualang"] {
+  --mole-line: #6b3f1c;
+  --fur-1: #c98a4b;
+  --fur-2: #8a5326;
+  --ear: #8a5326;
+  --ear-inner: #dda66a;
+  --face: #edc08a;
+  --face-2: #c98a4b;
+  --nose: #e4576b;
+  --acc-biasa: url('../img/accessories/hat.svg');
+  --acc-emas: url('../img/accessories/star.svg');
+  --acc-bom: url('../img/accessories/flame.svg');
+}
+
+/* Aksesoris di sisi kanan atas wajah, mengikuti jenis tikus. */
+.mole__badge {
+  position: absolute;
+  right: 3%;
+  top: 5%;
+  width: 28%;
+  height: 28%;
+  background-image: var(--acc, none);
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 4;
+}
+.mole[data-type="biasa"] { --acc: var(--acc-biasa); }
+.mole[data-type="emas"] { --acc: var(--acc-emas); }
+.mole[data-type="bom"] { --acc: var(--acc-bom); }
+
+/* ---------- Pilih skin ---------- */
+.skin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.skin-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 6px 4px 8px;
+  color: var(--cokelat);
+  background: #fff4dc;
+  border: 2px solid #d6a86f;
+  border-radius: 14px;
+  box-shadow: 0 3px 0 rgba(90,54,24,.25);
+  transition: transform 120ms ease, background 120ms ease;
+}
+.skin-card:hover { transform: translateY(-2px); }
+
+.skin-card.is-selected {
+  background: linear-gradient(180deg, #ffe9a8, var(--kuning));
+  border-color: #a86b00;
+  box-shadow: 0 3px 0 #a86b00, inset 0 0 0 2px rgba(255,255,255,.7);
+}
+
+/* Terkunci tetap terlihat & bisa diklik untuk melihat preview. */
+.skin-card.is-locked {
+  background: #efe7da;
+  filter: saturate(.55);
+  opacity: .9;
+}
+
+.skin-card__previews {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+}
+
+.preview {
+  position: relative;
+  width: 33%;
+  height: 56px;
+  overflow: hidden;
+  border: 1px solid rgba(90,54,24,.25);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #c3ec96, #8bd05e);
+}
+.preview .hole__pit { display: none; }
+.preview .mole {
+  bottom: 16px;
+  transform: translate(-50%, 0) scale(.45);
+  transform-origin: bottom center;
+}
+.preview__label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  text-align: center;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #3c7a28;
+}
+
+.skin-card__name {
+  font-size: clamp(11px, 2.8vw, 13px);
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.skin-card__status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 14px;
+  font-size: clamp(9px, 2.4vw, 11px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #8a5a2b;
+}
+.skin-card__status img { flex: none; }
+
+.skin-unlock-note {
+  margin: 6px 0 0;
+  font-size: clamp(10px, 2.6vw, 12px);
+  font-weight: 700;
+  color: #9a6535;
+}
+.skin-unlock-note:empty { display: none; }
+
 /* ---------- Teks melayang ---------- */
 .popup {
   position: absolute;
@@ -558,6 +775,44 @@ button:focus-visible { outline: 3px solid #ff3d81; outline-offset: 3px; }
   animation: combo-pop 400ms ease-out;
 }
 .badge:empty { display: none; }
+
+.result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0 2px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: .3em .7em;
+  border: 2px solid #d6a86f;
+  border-radius: 99px;
+  background: #fff4d8;
+  font-size: clamp(11px, 2.8vw, 13px);
+  font-weight: 700;
+}
+.chip strong { color: #d4471f; }
+
+.unlock-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0 4px;
+  padding: 8px 10px;
+  border: 2px dashed #b8862f;
+  border-radius: 14px;
+  background: #fff6d6;
+  font-size: clamp(12px, 3vw, 14px);
+  font-weight: 800;
+}
+.unlock-note img { flex: none; }
+.unlock-note strong { color: #d4471f; }
 
 .stats {
   display: grid;
@@ -647,6 +902,10 @@ button:focus-visible { outline: 3px solid #ff3d81; outline-offset: 3px; }
 }
 
 /* ---------- Responsif layar kecil ---------- */
+@media (max-width: 440px) {
+  .skin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 380px) {
   .card { padding: 14px; }
   .choice { padding: .5em .7em; font-size: 13px; }
@@ -667,5 +926,253 @@ button:focus-visible { outline: 3px solid #ff3d81; outline-offset: 3px; }
     animation: none !important;
     opacity: 1 !important;
     transform: translateX(-50%) !important;
+  }
+}
+
+/* ============================================================
+   Halaman kostum & tautan pintasan ke halaman tersebut.
+   Menambah aturan baru; aturan tema di atas sengaja dipertahankan.
+   ============================================================ */
+
+/* ---------- Tautan kartu kecil (dipakai di index.html & halaman kostum) ---------- */
+.customize-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: .5em .85em;
+  color: var(--cokelat);
+  text-decoration: none;
+  font-size: clamp(11px, 2.8vw, 13px);
+  font-weight: 900;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  background: #fff4dc;
+  border: 2px solid #d6a86f;
+  border-radius: 14px;
+  box-shadow: 0 3px 0 rgba(90,54,24,.25);
+  transition: transform 120ms ease, background 120ms ease, box-shadow 120ms ease;
+}
+.customize-link:hover { transform: translateY(-2px); background: #ffe9b8; }
+.customize-link:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(90,54,24,.25); }
+.customize-link:focus-visible { outline: 3px solid #ff3d81; outline-offset: 3px; }
+.customize-link img { flex: none; }
+.customize-link__icon--back { transform: rotate(-90deg); }
+
+/* ---------- Kerangka halaman kostum ---------- */
+.costumes-page {
+  width: min(96vw, 920px);
+  margin: 0 auto;
+  padding: clamp(14px, 3vw, 28px) clamp(10px, 3vw, 24px) 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px, 2vw, 20px);
+}
+
+.costume-header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: clamp(14px, 3vw, 24px);
+  text-align: center;
+  background: var(--kertas);
+  border: 4px solid var(--cokelat);
+  border-radius: 28px;
+  box-shadow: 0 8px 0 rgba(90,54,24,.3), 0 16px 30px rgba(90,54,24,.15);
+}
+.costume-header .customize-link { align-self: flex-start; }
+.costume-header .eyebrow { margin: 0; }
+
+.costume-section { width: 100%; }
+
+.costume-section__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.costume-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 16px);
+}
+
+@media (min-width: 720px) {
+  .costume-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- Kartu kostum ---------- */
+.costume-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 10px 14px;
+  color: var(--cokelat);
+  text-align: center;
+  background: var(--kertas);
+  border: 3px solid var(--cokelat);
+  border-radius: 22px;
+  box-shadow: 0 5px 0 rgba(90,54,24,.3);
+  transition: transform 120ms ease, background 120ms ease, box-shadow 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.costume-card:hover { transform: translateY(-3px); }
+.costume-card:active { transform: translateY(1px); box-shadow: 0 3px 0 rgba(90,54,24,.3); }
+.costume-card:focus-visible { outline: 3px solid #ff3d81; outline-offset: 3px; }
+
+.costume-card.is-selected {
+  background: linear-gradient(180deg, #ffe9a8, var(--kuning));
+  border-color: #a86b00;
+  box-shadow: 0 5px 0 #a86b00, inset 0 0 0 2px rgba(255,255,255,.75);
+}
+
+/* Terkunci tetap bisa diklik untuk melihat pratinjau dan syaratnya. */
+.costume-card.is-locked {
+  background: #efe7da;
+  border-color: #9a805f;
+}
+.costume-card.is-locked .costume-card__name,
+.costume-card.is-locked .costume-card__status { color: #7a6247; }
+
+/* ---------- Panggung pratinjau ---------- */
+.costume-card__stage {
+  position: relative;
+  width: 100%;
+  height: clamp(96px, 20vw, 124px);
+  overflow: hidden;
+  border: 2px solid rgba(90,54,24,.3);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #c3ec96, #8bd05e);
+  box-shadow: inset 0 3px 0 rgba(255,255,255,.4);
+}
+.costume-card__stage .hole__pit { display: none; }
+
+/* Warna emas (kuning) dan bom (merah) dari aturan [data-type] tetap menang. */
+.costume-card__stage .mole {
+  left: 50%;
+  bottom: 10px;
+  width: 62%;
+  height: 86%;
+  transform: translate(-50%, 0) scale(.55);
+  transform-origin: bottom center;
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+.costume-card__stage.is-fading .mole {
+  opacity: 0;
+  transform: translate(-50%, 8px) scale(.52);
+}
+
+.costume-card__hint {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 6px;
+  color: var(--cokelat);
+  background: rgba(255,255,255,.92);
+  border: 1px solid rgba(90,54,24,.35);
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+.costume-card:hover .costume-card__hint,
+.costume-card:focus-within .costume-card__hint {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: none) {
+  .costume-card__hint { opacity: 1; pointer-events: auto; }
+}
+
+.costume-card__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+}
+.costume-card__tabs button {
+  padding: .3em .55em;
+  color: var(--cokelat);
+  background: #fff2d5;
+  border: 2px solid #d6a86f;
+  border-radius: 10px;
+  font-size: clamp(10px, 2.6vw, 12px);
+  font-weight: 800;
+  line-height: 1.2;
+  transition: background 120ms ease, transform 120ms ease;
+}
+.costume-card__tabs button:hover { transform: translateY(-1px); }
+.costume-card__tabs button:focus-visible { outline: 3px solid #ff3d81; outline-offset: 2px; }
+.costume-card__tabs button.is-selected {
+  background: linear-gradient(180deg, #ffe174, var(--kuning));
+  border-color: #a86b00;
+}
+
+.costume-card__name {
+  font-size: clamp(13px, 3.2vw, 16px);
+  font-weight: 900;
+  line-height: 1.15;
+}
+.costume-card__status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 18px;
+  font-size: clamp(10px, 2.5vw, 12px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #8a5a2b;
+}
+.costume-card__status img { flex: none; }
+
+#costume-note {
+  width: 100%;
+  min-height: 1em;
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: clamp(11px, 2.8vw, 13px);
+  font-weight: 800;
+  color: #8a5a2b;
+}
+#costume-note:empty { display: none; }
+
+.costume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ---------- Fade pratinjau dimatikan saat gerakan dikurangi ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .costume-card__stage .mole,
+  .costume-card__stage.is-fading .mole,
+  .costume-card__hint {
+    transition: none !important;
   }
 }

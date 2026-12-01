@@ -42,6 +42,11 @@
           </div>
         </div>
 
+        <a class="customize-link" href="costumes.html">
+          <img src="assets/img/icons/ic-sparkles.svg" alt="" width="22" height="22">
+          <span>Kustomisasi tikus</span>
+        </a>
+
         <button type="button" id="btn-start" class="btn btn--primary">MULAI</button>
         <p class="hint">Tikus biasa +10 · tikus emas +30 · jangan pukul bom!</p>
       </div>
@@ -78,6 +83,14 @@
         <p class="eyebrow">Ronde selesai!</p>
         <h2 id="title-gameover" class="title title--small">HASIL AKHIR</h2>
         <span id="go-badge" class="badge"></span>
+        <div class="result-meta">
+          <span class="chip">Kesulitan: <strong id="go-difficulty">Standar</strong></span>
+          <span class="chip">Durasi: <strong id="go-duration">30 detik</strong></span>
+        </div>
+        <div id="go-unlocks" class="unlock-note is-hidden">
+          <img src="assets/img/icons/ic-trophy.svg" alt="" width="20" height="20">
+          Skin baru terbuka: <strong id="go-unlock-names"></strong>
+        </div>
         <p class="score-label">Skor kamu</p>
         <p id="go-score" class="score-big">0</p>
         <p class="subtitle">Skor terbaik: <span id="go-best">0</span></p>
@@ -92,7 +105,7 @@
 
         <div class="result-actions">
           <button type="button" id="btn-again" class="btn btn--primary">MAIN LAGI</button>
-          <button type="button" id="btn-settings" class="btn btn--ghost">GANTI PENGATURAN</button>
+          <button type="button" id="btn-settings" class="btn btn--ghost">KEMBALI</button>
         </div>
       </div>
     </section>

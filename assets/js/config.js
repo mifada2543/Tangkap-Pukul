@@ -81,3 +81,23 @@ export function getGoldSchedule(durationSeconds) {
     ? [30000, 33600, 37200, 40800, 44400, 48000]
     : [15000, 19500, 24000];
 }
+
+// Skin dan tantangan pembukaannya. Skin klasik selalu tersedia.
+export const DEFAULT_SKIN = 'klasik';
+
+export const SKINS = [
+  { key: 'klasik', label: 'Klasik', challengeId: null },
+  { key: 'panda', label: 'Panda', challengeId: 'gold10' },
+  { key: 'ninja', label: 'Ninja', challengeId: 'noMiss' },
+  { key: 'robot', label: 'Robot', challengeId: 'score300' },
+  { key: 'jas', label: 'Jas & Dasi', challengeId: 'allClean' },
+  { key: 'petualang', label: 'Petualang', challengeId: 'combo5' },
+];
+
+export const CHALLENGES = {
+  gold10: { id: 'gold10', label: 'Tangkap 10 tikus emas', hint: 'Akumulatif', target: 10 },
+  noMiss: { id: 'noMiss', label: 'Selesaikan ronde tanpa klik meleset', hint: '1 ronde' },
+  score300: { id: 'score300', label: 'Capai skor 300 dalam satu ronde', hint: '1 ronde', target: 300 },
+  allClean: { id: 'allClean', label: 'Main bersih di Santai, Standar, dan Tantangan', hint: '3 mode', target: 3 },
+  combo5: { id: 'combo5', label: 'Raih pengali ×5 dalam satu ronde', hint: '1 ronde' },
+};

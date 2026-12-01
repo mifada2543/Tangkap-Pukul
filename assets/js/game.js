@@ -6,6 +6,7 @@ import {
   CONFIG,
   DEFAULT_DIFFICULTY,
   DEFAULT_DURATION,
+  DEFAULT_SKIN,
   getPreset,
   getGoldSchedule,
   isValidDifficulty,
@@ -31,6 +32,12 @@ import {
   makeMole,
   getSpawnCount,
 } from './spawner.js';
+import {
+  getSkin as normalizeSkin,
+  isValidSkin,
+  updateProgress,
+  evaluateUnlocks,
+} from './skins.js';
 import * as storage from './storage.js';
 import {
   play as playSound,
@@ -38,7 +45,13 @@ import {
   isMuted as audioIsMuted,
 } from './audio.js';
 
-const emptyStats = () => ({ hits: 0, misses: 0, bombsHit: 0, hittable: 0 });
+const emptyStats = () => ({
+  hits: 0,
+  misses: 0,
+  bombsHit: 0,
+  hittable: 0,
+  goldHits: 0,
+});
 
 export class Game {
   constructor(ui) {
@@ -54,12 +67,22 @@ export class Game {
       : DEFAULT_DURATION;
     this.durationMs = this.durationSeconds * 1000;
 
+    // Skin: hanya skin yang terbuka yang boleh dipakai.
+    this.skin = normalizeSkin(storage.getSkin());
+    const savedUnlocked = storage.getUnlockedSkins();
+    this.unlockedSkins = Array.isArray(savedUnlocked)
+      ? [...new Set([DEFAULT_SKIN, ...savedUnlocked.filter(isValidSkin)])]
+      : [DEFAULT_SKIN];
+    if (!this.unlockedSkins.includes(this.skin)) this.skin = DEFAULT_SKIN;
+    this.progress = storage.getProgress();
+
     this.status = 'idle'; // idle | playing | paused | gameover
     this.holes = Array(CONFIG.totalHoles).fill(null);
     this.lastHole = -1;
     this.score = 0;
     this.streak = 0;
     this.multiplier = 1;
+    this.maxMultiplier = 1;
     this.level = 1;
     this.elapsedMs = 0;
     this.remainingMs = this.durationMs;
@@ -92,6 +115,12 @@ export class Game {
       duration: this.durationSeconds,
     });
     this.ui.setBest(this.best);
+    this.ui.renderSkins({
+      selected: this.skin,
+      unlocked: this.unlockedSkins,
+      progress: this.progress,
+    });
+    this.ui.setSkin(this.skin);
   }
 
   setDifficulty(key) {
@@ -106,6 +135,21 @@ export class Game {
     this.durationSeconds = value;
     this.durationMs = value * 1000;
     this.syncSettings();
+  }
+
+  // Skin terkunci tidak bisa dipilih; klasik selalu tersedia.
+  setSkin(key) {
+    if (!isValidSkin(key) || !this.unlockedSkins.includes(key)) return false;
+    if (this.skin === key) return true;
+    this.skin = key;
+    storage.setSkin(key);
+    this.ui.renderSkins({
+      selected: this.skin,
+      unlocked: this.unlockedSkins,
+      progress: this.progress,
+    });
+    this.ui.setSkin(key);
+    return true;
   }
 
   goToStart() {
@@ -125,6 +169,7 @@ export class Game {
     this.score = 0;
     this.streak = 0;
     this.multiplier = 1;
+    this.maxMultiplier = 1;
     this.level = 1;
     this.elapsedMs = 0;
     this.remainingMs = this.durationMs;
@@ -274,6 +319,8 @@ export class Game {
       const previousMultiplier = this.multiplier;
       this.streak += 1;
       this.multiplier = getMultiplier(this.streak);
+      this.maxMultiplier = Math.max(this.maxMultiplier, this.multiplier);
+      if (mole.type === 'emas') this.stats.goldHits += 1;
       const points = pointsFor(mole.type, this.multiplier);
       this.score += points;
       this.stats.hits += 1;
@@ -321,8 +368,7 @@ export class Game {
     this.best = storage.getBest(this.difficulty, this.durationSeconds);
     this.ui.setBest(this.best);
 
-    playSound('end');
-    this.ui.showGameOver({
+    const result = {
       score: finalScore,
       best: this.best,
       isNewBest,
@@ -332,7 +378,27 @@ export class Game {
       hittable: this.stats.hittable,
       accuracy: getAccuracy(this.stats),
       bonus,
-    });
+      difficulty: this.difficulty,
+      difficultyLabel: this.preset.label,
+      durationSeconds: this.durationSeconds,
+      goldHits: this.stats.goldHits,
+      maxMultiplier: this.maxMultiplier,
+    };
+
+    // Progres tantangan dan pembukaan skin dihitung sekali per ronde.
+    this.progress = updateProgress(this.progress, result);
+    const { unlocked, newlyUnlocked } = evaluateUnlocks(
+      this.progress,
+      this.unlockedSkins,
+      result,
+    );
+    this.unlockedSkins = unlocked;
+    storage.setProgress(this.progress);
+    storage.setUnlockedSkins(unlocked);
+    result.newlyUnlocked = newlyUnlocked;
+
+    playSound('end');
+    this.ui.showGameOver(result);
     this.ui.showScreen('gameover');
   }
 }
