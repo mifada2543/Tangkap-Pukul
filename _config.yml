@@ -1,0 +1,13 @@
+# Konfigurasi Jekyll untuk GitHub Pages.
+title: Tangkap Pukul
+description: Game whack-a-mole vanilla JS tanpa build step.
+baseurl: "/Tangkap-Pukul"
+url: "https://mifada2543.github.io"
+
+# Theme sengaja dinonaktifkan agar markup dan styling asli tidak ditimpa.
+theme: null
+markdown: kramdown
+
+# Berkas yang tidak ikut dipublikasikan. index.html dan assets sengaja
+# tidak di-exclude supaya tetap ikut ter-build.
+exclude: [Gemfile, Gemfile.lock, vendor, .github, tests, .agents, README.md, LICENSE, package.json]

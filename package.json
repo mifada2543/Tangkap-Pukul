@@ -1,0 +1,10 @@
+{
+  "name": "tangkap-pukul",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Game whack-a-mole vanilla JS, tanpa build step.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}
