@@ -15,7 +15,6 @@ Satu ronde 30 detik, sembilan lubang, dan keputusan cepat antara tikus emas dan 
 [![Demo](https://img.shields.io/badge/Demo-live-2ea44f?style=flat-square&logo=github)](https://mifada2543.github.io/Tangkap-Pukul/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 [![Vanilla JS](https://img.shields.io/badge/JavaScript-Vanilla-f7df1e?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![Made with ❤️](https://img.shields.io/badge/Made%20with-%E2%9D%A4%EF%B8%8F-red?style=flat-square)](#penulis)
 
 **🇮🇩 Bahasa Indonesia**
 
